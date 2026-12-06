@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en-us">
+  <head>
+    <meta charset="utf-8">
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>orvet-unity-demo</title>
+    <style>
+      html, body { width: 100%; height: 100%; margin: 0; padding: 0; overflow: hidden; background: #1E1E1E; }
+      #unity-canvas { position: fixed; left: 0; top: 0; width: 100%; height: 100%; background: #1E1E1E; outline: none; }
+      #loading { position: fixed; left: 0; right: 0; top: 45%; text-align: center; color: #D4D4D4;
+                 font: 14px system-ui, sans-serif; pointer-events: none; }
+      #bar { width: 240px; height: 4px; margin: 12px auto 0; background: #3F3F46; border-radius: 2px; overflow: hidden; }
+      #bar-fill { width: 0%; height: 100%; background: #3794FF; }
+    </style>
+  </head>
+  <body>
+    <!-- The canvas fills the window: the demo splits it itself between the game view and the code editor. -->
+    <canvas id="unity-canvas" tabindex="-1"></canvas>
+    <div id="loading">
+      <div id="loading-text">Loading the Orvet demo…</div>
+      <div id="bar"><div id="bar-fill"></div></div>
+    </div>
+    <script src="Build/WebGL.loader.js"></script>
+    <script>
+      var loading = document.getElementById("loading");
+      createUnityInstance(document.querySelector("#unity-canvas"), {
+        arguments: [],
+        dataUrl: "Build/WebGL.data.unityweb",
+        frameworkUrl: "Build/WebGL.framework.js.unityweb",
+        codeUrl: "Build/WebGL.wasm.unityweb",
+        streamingAssetsUrl: "StreamingAssets",
+        companyName: "DefaultCompany",
+        productName: "orvet-unity-demo",
+        productVersion: "0.1.0",
+      }, function (progress) {
+        document.getElementById("bar-fill").style.width = Math.round(progress * 100) + "%";
+      }).then(function (unityInstance) {
+        loading.style.display = "none";
+        window.unityInstance = unityInstance;
+      }).catch(function (message) {
+        document.getElementById("loading-text").textContent = "The demo could not start: " + message;
+        document.getElementById("bar").style.display = "none";
+      });
+    </script>
+  </body>
+</html>
